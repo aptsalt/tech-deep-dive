@@ -1,6 +1,6 @@
 # Tech Deep Dive
 
-An interactive knowledge base that provides deep technical breakdowns of 7 full-stack AI/ML projects and their 54 underlying technologies. Built with Next.js 16, React 19, Tailwind CSS v4, and shadcn/ui.
+An interactive knowledge base that provides deep technical breakdowns of 8 AI/ML projects and their technologies: 67 technology write-ups covering 51 distinct technologies and concepts. Built with Next.js 16, React 19, Tailwind CSS v4, and shadcn/ui.
 
 Each project includes core concept explanations, architecture diagrams, CI/CD pipeline breakdowns, design pattern analysis, real-world company examples, curated video resources, and technology deep-dives with ELI10 explanations, code examples, and academic foundations.
 
@@ -62,17 +62,18 @@ Each project includes core concept explanations, architecture diagrams, CI/CD pi
 
 | Project | Description | Technologies |
 |---------|-------------|:------------:|
-| **LLM Gateway** | Multi-tenant SaaS LLM gateway with semantic caching, cost-optimized routing, Stripe billing, and Next.js dashboard | 9 |
+| **LLM Gateway** | Multi-tenant SaaS LLM gateway with semantic caching, cost-optimized routing, Stripe billing, and Next.js dashboard | 12 |
 | **RAG Eval Engine** | Production RAG system with hybrid retrieval and evaluation harness | 8 |
 | **AgentHire** | Multi-agent AI platform with MCP servers, SSE streaming, local LLM inference | 8 |
-| **Enterprise Playground** | Fine-tuning platform with QLoRA, web scraping, domain-specific training | 8 |
-| **Mole World Dashboard** | AI video generation pipeline with ComfyUI workflows | 7 |
-| **Animated WebGL Library** | GPU-accelerated animation library with GLSL shaders | 7 |
+| **Enterprise Playground** | Fine-tuning platform with QLoRA, web scraping, domain-specific training | 10 |
+| **Mole World Dashboard** | AI video generation pipeline with ComfyUI workflows | 8 |
+| **Animated WebGL Library** | GPU-accelerated animation library with GLSL shaders | 4 |
 | **Context Engineering Academy** | Educational platform for context engineering and prompt design | 7 |
+| **Context Engineering for Agent Systems** | Framework for building reliable agent systems around five context engineering primitives | 10 |
 
 ## What Each Technology Gets
 
-Every technology (54 total) includes:
+Each of the 67 technology entries includes:
 
 - **ELI10** — Explain Like I'm 10
 - **Real-World Analogy** — Relatable comparison
@@ -102,27 +103,25 @@ Every project includes:
 
 ## Tech Stack
 
-- **Next.js 16** — App Router, static export
-- **React 19** — Server Components, Suspense
-- **Tailwind CSS v4** — Utility-first styling
-- **shadcn/ui** — Radix-based component library (Accordion, Badge, Card, Tabs, Separator)
-- **next-themes** — Dark/light mode with system preference detection
-- **TypeScript** — Strict mode
+- **Next.js 16.5** (App Router, static export)
+- **React 19.3**
+- **TypeScript 6.0** (strict mode)
+- **Tailwind CSS 4.3**
+- **shadcn/ui** and **Radix UI** (Accordion, Badge, Card, Tabs, Separator)
+- **next-themes** for dark/light mode (dark by default)
 
 ## Getting Started
 
+Requires Node.js 22.12 or newer (`.nvmrc` pins 26, which CI uses).
+
 ```bash
-# Install dependencies
-npm install
+npm ci
+npm run dev         # http://localhost:3000
 
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
+npm run lint
+npm run typecheck
+npm run build       # static export to out/
 ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Project Structure
 
@@ -141,7 +140,7 @@ src/
 │   └── ui/                     # shadcn/ui components
 ├── data/
 │   ├── types.ts                # TypeScript interfaces
-│   └── projects/               # 7 project data files (technologies embedded)
+│   └── projects/               # data for 8 projects (technologies embedded)
 └── lib/
     └── utils.ts                # cn() helper, YouTube ID extractor
 ```
