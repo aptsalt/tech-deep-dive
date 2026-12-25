@@ -4,8 +4,11 @@ export const contextEngineering: Project = {
   id: "context-engineering",
   name: "Context Engineering for Agent Systems",
   description:
-    "A production-grade framework for building reliable AI agent systems. Covers the five primitives of context engineering — Ontology, Context Graph, Skill Graph, Context Compiler, and Verification Loop — synthesized from Anthropic, OpenAI, and Manus research, implemented in a real-world mission control dashboard.",
+    "Five ideas for reliable agent systems: Ontology, Context Graph, Skill Graph, Context Compiler and Verification Loop, explained through a local Claude Code dashboard.",
   repo: "https://github.com/aptsalt/claude-pilot",
+  repoVisibility: "private",
+  repoStatus:
+    "Private repository. The write-up is a design framework; the dashboard it refers to shows live tool activity, token cost, agents and session history.",
   languages: ["TypeScript", "JavaScript", "SQL", "YAML"],
   technologies: [
     {
@@ -1366,7 +1369,7 @@ const skills: SkillDefinition[] = [
       whatItIs:
         "KV-cache (key-value cache) stores the computed attention patterns for previously processed tokens, enabling incremental processing of new tokens without recomputing attention for the entire context. When the prefix of the context (system prompt, instructions, history) remains stable between turns, the KV-cache from the previous turn can be reused, making the next turn fast and cheap. When the prefix changes (tool definitions modified, context reordered, history rewritten), the entire KV-cache is invalidated and must be recomputed — making the turn slow and expensive. KV-cache discipline means designing context assembly to maximize prefix stability.",
       whyItMatters:
-        "The Manus team identified KV-cache hit rate as a first-class performance metric. In their production agent system, cache-friendly context assembly reduced latency by 3-5x and cost by 2-3x compared to naive assembly that changed prefixes on every turn. For long-running agent sessions with many turns, the cumulative effect is enormous. KV-cache discipline transforms context engineering from a quality concern (better context = better reasoning) into a performance and cost concern (stable prefixes = faster, cheaper turns).",
+        "The Manus team identified KV-cache hit rate as a first-class performance metric. Reused prefixes are faster to process and are usually billed at a lower rate than uncached tokens. For long-running agent sessions with many turns, the cumulative effect is enormous. KV-cache discipline transforms context engineering from a quality concern (better context = better reasoning) into a performance and cost concern (stable prefixes = faster, cheaper turns).",
       howProjectUsesIt:
         "The dashboard's system prompt and MCP tool definitions are designed as stable prefixes that do not change between turns. The event stream is appended (not rewritten) to maintain prefix stability. Tool masking (keeping schema visible but gating invocation by phase) preserves the tool definition prefix across phase transitions — changing which tools are callable without changing the tool list that forms part of the cached prefix.",
       keyTerms: [
@@ -1443,44 +1446,10 @@ const skills: SkillDefinition[] = [
   ],
   videoResources: [
     {
-      title: "Building effective agents",
-      url: "https://youtube.com/watch?v=T-D1OfcDW1M",
-      channel: "Anthropic",
-      durationMinutes: 45,
-      relevance:
-        "Canonical reference for agent patterns and harness engineering. Covers the agent loop, tool execution, context management, and verification — the foundational concepts implemented in this project. Essential viewing for understanding why the harness is the agent.",
-    },
-    {
-      title: "What is an AI Agent?",
-      url: "https://youtube.com/watch?v=F8NKVhkZZWI",
+      title: "What are AI Agents?",
+      url: "https://www.youtube.com/watch?v=F8NKVhkZZWI",
       channel: "IBM Technology",
-      durationMinutes: 10,
-      relevance:
-        "Accessible introduction to agent concepts for team members new to the field. Covers the distinction between chatbots and agents, the role of tools and memory, and why autonomous action requires verification. Good foundation before diving into context engineering specifics.",
-    },
-    {
-      title: "Prompt Engineering vs Context Engineering",
-      url: "https://youtube.com/watch?v=z5VvfYqkaKg",
-      channel: "AI Jason",
-      durationMinutes: 20,
-      relevance:
-        "Explains the evolution from single-turn prompt engineering to multi-turn context engineering. Covers why prompts alone are insufficient for agents, how context windows work, and why systematic context management (the compiler pattern) emerged as the next discipline.",
-    },
-    {
-      title: "Swarm: Multi-Agent Orchestration",
-      url: "https://youtube.com/watch?v=0sMj3FpFn-0",
-      channel: "OpenAI",
-      durationMinutes: 30,
-      relevance:
-        "OpenAI's approach to multi-agent coordination patterns. Covers typed handoffs between agents, role-based specialization, shared state management, and the coordination overhead tradeoffs. Directly relevant to the swarm mechanics layering concept and the typed handoff schema.",
-    },
-    {
-      title: "RAG is Dead, Long Live Context Engineering",
-      url: "https://youtube.com/watch?v=YXWbfQdKbQ0",
-      channel: "Weaviate",
-      durationMinutes: 25,
-      relevance:
-        "Explains why RAG (Retrieval-Augmented Generation) evolved into context engineering as agent systems demanded more than similarity-based retrieval. Covers the limitations of vector search for dynamic runtime state and why graph-based context management with compilation pipelines replaced naive RAG for agentic workloads.",
+      relevance: "Short introduction to AI agents and how they use tools",
     },
   ],
   realWorldExamples: [

@@ -94,6 +94,17 @@ function getCompanyFavicon(company: string): string | null {
   return companyFavicons[key] || null;
 }
 
+function RepoStatus({ project }: { project: Project }) {
+  return (
+    <div className="my-4 rounded-lg border border-amber-800/30 bg-amber-900/10 px-4 py-3 text-sm">
+      <span className="font-semibold text-amber-800 dark:text-amber-300">
+        What the repo does today:
+      </span>{" "}
+      {project.repoStatus}
+    </div>
+  );
+}
+
 function CoreConceptsView({ project }: { project: Project }) {
   return (
     <div className="space-y-6">
@@ -184,14 +195,19 @@ function ProjectOverview({ project }: { project: Project }) {
             </Badge>
           ))}
         </div>
-        <a
-          href={project.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm text-primary underline underline-offset-4 mt-2 inline-block"
-        >
-          View on GitHub
-        </a>
+        {project.repoVisibility === "public" ? (
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-primary underline underline-offset-4 mt-2 inline-block"
+          >
+            View on GitHub
+          </a>
+        ) : (
+          <p className="text-sm text-muted-foreground mt-2">Source is private</p>
+        )}
+        <RepoStatus project={project} />
       </div>
 
       {project.coreConcepts.length > 0 && (
@@ -379,8 +395,6 @@ function ProjectOverview({ project }: { project: Project }) {
                         </div>
                         <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
                           <span>{video.channel}</span>
-                          <span>&#8226;</span>
-                          <span>{video.durationMinutes} min</span>
                         </div>
                         <p className="text-xs text-muted-foreground mt-1">
                           {video.relevance}
@@ -555,7 +569,9 @@ function PatternsView({ project }: { project: Project }) {
                     <h4 className="text-sm font-semibold text-cyan-800 dark:text-cyan-300 uppercase tracking-wider mb-1">
                       Code Example
                     </h4>
-                    <MarkdownBlock content={pattern.codeExample} />
+                    <pre className="bg-muted/50 border rounded-lg p-4 text-xs font-mono leading-relaxed overflow-x-auto">
+                      <code>{pattern.codeExample}</code>
+                    </pre>
                   </div>
                 )}
               </div>
@@ -593,7 +609,7 @@ export function ProjectExplorer() {
                 Tech Deep Dive
               </h1>
               <p className="text-xs text-muted-foreground">
-                {allProjects.length} projects &middot; {allProjects.reduce((sum, p) => sum + p.technologies.length, 0)} technologies
+                {allProjects.length} projects &middot; {allProjects.reduce((sum, p) => sum + p.technologies.length, 0)} technology write-ups
               </p>
             </div>
           </div>
@@ -612,7 +628,7 @@ export function ProjectExplorer() {
             setSelectedView({ type: "overview" });
           }}
         >
-          <TabsList variant="line" className="w-full flex-wrap">
+          <TabsList variant="line" className="!h-auto w-full justify-start overflow-x-auto overflow-y-hidden pb-1.5">
             {allProjects.map((p) => (
               <TabsTrigger
                 key={p.id}
@@ -627,15 +643,42 @@ export function ProjectExplorer() {
       </div>
 
       {/* Main Content */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 flex-col overflow-hidden md:flex-row">
+        {/* Section picker replaces the sidebar on small screens */}
+        <div className="border-b px-4 py-2 md:hidden">
+          <select
+            aria-label="Section"
+            className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+            value={selectedView.type === "technology" ? `tech-${selectedView.techIndex}` : selectedView.type}
+            onChange={(e) => {
+              const { value } = e.target;
+              if (value.startsWith("tech-")) {
+                handleTechClick(Number(value.slice(5)));
+              } else {
+                setSelectedView({ type: value as ViewType });
+              }
+            }}
+          >
+            {sidebarItems.map((item) => (
+              <option key={item.type} value={item.type}>{item.label}</option>
+            ))}
+            <optgroup label="Technologies">
+              {project.technologies.map((tech, i) => (
+                <option key={tech.name} value={`tech-${i}`}>{tech.name}</option>
+              ))}
+            </optgroup>
+          </select>
+        </div>
+
         {/* Sidebar */}
-        <aside className="w-60 border-r shrink-0 overflow-hidden flex flex-col bg-muted/30">
+        <aside className="hidden md:flex w-60 border-r shrink-0 overflow-hidden flex-col bg-muted/30">
           <ScrollArea className="flex-1">
             <div className="p-3 space-y-0.5">
               {sidebarItems.map((item) => (
                 <button
                   key={item.type}
                   onClick={() => setSelectedView({ type: item.type })}
+                  aria-current={selectedView.type === item.type ? "page" : undefined}
                   className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
                     selectedView.type === item.type
                       ? `${item.activeColor} text-white shadow-sm`
@@ -658,6 +701,7 @@ export function ProjectExplorer() {
                   <button
                     key={tech.name}
                     onClick={() => handleTechClick(i)}
+                    aria-current={isActive ? "page" : undefined}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition-all duration-150 flex items-center gap-2 ${
                       isActive
                         ? "bg-primary text-primary-foreground shadow-sm"
@@ -681,6 +725,8 @@ export function ProjectExplorer() {
             {selectedView.type === "overview" && (
               <ProjectOverview project={project} />
             )}
+            {/* The write-ups can describe parts the repo has not wired up, so the note stays visible in every view. */}
+            {selectedView.type !== "overview" && <RepoStatus project={project} />}
             {selectedView.type === "concepts" && (
               <CoreConceptsView project={project} />
             )}

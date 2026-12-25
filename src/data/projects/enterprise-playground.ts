@@ -4,8 +4,11 @@ export const enterprisePlayground: Project = {
   id: "enterprise-playground",
   name: "Enterprise Playground",
   description:
-    "Dual-model AI playground generator — scrape banking UIs, generate interactive HTML with local LLMs, fine-tune on your own data. All on one RTX 4090.",
+    "Proof of concept that captures banking pages, retrieves them as context and generates HTML prototypes with local LLMs, plus QLoRA fine-tuning scripts.",
   repo: "https://github.com/aptsalt/enterprise-playground",
+  repoVisibility: "public",
+  repoStatus:
+    "The app uses stock Ollama models by default. One QLoRA run on 194 examples is written up, but its dataset and adapter are not committed, so it cannot be reproduced from the repo.",
   languages: ["Python", "TypeScript", "HTML", "CSS"],
   designPatterns: [
     {
@@ -105,24 +108,15 @@ export const enterprisePlayground: Project = {
   ],
   videoResources: [
     {
-      title: "QLoRA: Efficient Finetuning of Quantized LLMs",
+      title: "Tim Dettmers | QLoRA: Efficient Finetuning of Quantized Large Language Models",
       url: "https://www.youtube.com/watch?v=y9PHWGOa8HA",
-      channel: "Yannic Kilcher",
-      durationMinutes: 30,
+      channel: "London Machine Learning Meetup",
       relevance: "Deep dive into QLoRA, the fine-tuning technique used for training on RTX 4090",
     },
     {
-      title: "Web Scraping with Playwright",
-      url: "https://www.youtube.com/watch?v=H73m_1A5MzY",
-      channel: "John Watson Rooney",
-      durationMinutes: 15,
-      relevance: "Playwright scraping techniques used in the data collection pipeline",
-    },
-    {
-      title: "Fine-tuning LLMs on Custom Data",
+      title: "Fine-tuning Large Language Models (LLMs) | w/ Example Code",
       url: "https://www.youtube.com/watch?v=eC6Hd1hFvos",
-      channel: "Trelis Research",
-      durationMinutes: 25,
+      channel: "Shaw Talebi",
       relevance: "Practical guide to fine-tuning open-source models on custom datasets",
     },
   ],
@@ -869,7 +863,7 @@ App → OTel SDK → OTLP Exporter → OTel Collector → Backend
         {
           feature: "Async Scraping Pipeline",
           description:
-            "Python's asyncio drives the entire scraping pipeline — concurrent page loads, parallel HTML extraction, and batched ChromaDB writes — achieving 10x throughput over synchronous scraping by overlapping network I/O.",
+            "Python's asyncio drives the entire scraping pipeline — concurrent page loads, parallel HTML extraction, and batched ChromaDB writes — so network waits overlap instead of adding up.",
         },
         {
           feature: "ML Training Scripts",

@@ -4,8 +4,11 @@ export const ragEvalEngine: Project = {
   id: "rag-eval-engine",
   name: "RAG Eval Engine",
   description:
-    "Production-grade RAG system with semantic caching, multi-provider LLM routing (Ollama/OpenAI/Anthropic), self-learning adaptive retrieval, MCP server integration, and a 6-page evaluation dashboard — hybrid search, LLM-as-judge scoring, and cost tracking.",
+    "RAG system with a built-in evaluation harness: hybrid BM25 and vector search, LLM-as-judge scoring, a semantic cache, an MCP server and a six-page dashboard.",
   repo: "https://github.com/aptsalt/rag-eval-engine",
+  repoVisibility: "public",
+  repoStatus:
+    "Auth is one shared key, cost figures are estimates from a static price table, and the reranker setting has no effect yet.",
   languages: ["Python", "TypeScript", "SQL"],
   designPatterns: [
     {
@@ -146,11 +149,11 @@ cost = calculate_cost(model, input_tokens, output_tokens)
   ],
   keyTakeaways: [
     "RAG quality depends more on retrieval quality than generation quality — garbage in, garbage out.",
-    "Hybrid retrieval (BM25 + vector) consistently outperforms either method alone by 15-25%.",
+    "Hybrid retrieval (BM25 + vector) covers both exact terms and paraphrases, which either method alone can miss.",
     "Evaluation must be continuous — RAG quality degrades as the document corpus changes.",
     "Chunking strategy is the most underrated factor in RAG quality — overlap, size, and boundary detection all matter.",
     "Embedding model choice matters: domain-specific models outperform general models for specialized corpora.",
-    "Semantic caching (embedding similarity > 0.95) eliminates redundant LLM calls — sub-100ms responses vs 2-5s for cache hits.",
+    "Semantic caching (embedding similarity > 0.95) eliminates redundant LLM calls — a hit skips generation entirely.",
     "Cost tracking per query is essential when routing across multiple LLM providers — Ollama is $0 but cloud models add up fast.",
     "Self-learning retrieval (correlating eval scores with retrieval params) is a practical competitive moat that improves with usage.",
     "Exposing RAG as MCP tools transforms it from an app into infrastructure that any AI agent can use.",
@@ -193,7 +196,7 @@ cost = calculate_cost(model, input_tokens, output_tokens)
       whatItIs:
         "Combining multiple search strategies (vector similarity + BM25 keyword matching) to get better results than either alone. Uses Reciprocal Rank Fusion to merge ranked results.",
       whyItMatters:
-        "Vector search excels at semantic similarity but misses exact keywords. BM25 catches exact terms but misses semantic matches. Hybrid retrieval combines both strengths, consistently improving recall by 15-25% over either method alone.",
+        "Vector search excels at semantic similarity but misses exact keywords. BM25 catches exact terms but misses semantic matches. Hybrid retrieval combines both strengths, so each covers cases the other misses.",
       howProjectUsesIt:
         "Every query runs through both Qdrant (vector search) and the BM25 index (keyword search) in parallel. Results are merged using Reciprocal Rank Fusion (RRF), where each result's fused score is 1/(rank_vector + k) + 1/(rank_bm25 + k).",
       keyTerms: [
@@ -239,7 +242,7 @@ cost = calculate_cost(model, input_tokens, output_tokens)
       whatItIs:
         "Caching query results keyed by embedding similarity rather than exact string match. Semantically identical questions like 'What is RAG?' and 'Explain RAG to me' produce cache hits even though the strings differ.",
       whyItMatters:
-        "LLM inference is expensive (2-5 seconds, real cost for cloud models). Semantic caching can achieve 87%+ hit rates in production, reducing costs by 90%+ and delivering sub-100ms responses. Hash-based caches miss rephrased queries entirely.",
+        "LLM inference is expensive (2-5 seconds, real cost for cloud models). A semantic cache hit skips generation entirely. Hash-based caches miss rephrased queries entirely.",
       howProjectUsesIt:
         "A dedicated Qdrant collection '_query_cache' stores query embeddings mapped to (answer, sources, eval_scores). On each query, the system embeds the question and searches the cache with a 0.95 similarity threshold. Hits return instantly; misses run the full pipeline and populate the cache with a configurable TTL (default 1 hour).",
       keyTerms: [
@@ -281,36 +284,22 @@ cost = calculate_cost(model, input_tokens, output_tokens)
   ],
   videoResources: [
     {
-      title: "But what is a GPT? Visual intro to transformers",
+      title: "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
       url: "https://www.youtube.com/watch?v=wjZofJX0v4M",
       channel: "3Blue1Brown",
-      durationMinutes: 27,
-      relevance:
-        "Foundational understanding of how LLMs work, which powers the generation side of RAG",
+      relevance: "Foundational understanding of how LLMs work, which powers the generation side of RAG",
     },
     {
-      title: "Vector Search RAG Tutorial",
+      title: "Vector Search RAG Tutorial – Combine Your Data with LLMs with Advanced Search",
       url: "https://www.youtube.com/watch?v=JEBDfGqrAUA",
-      channel: "Fireship",
-      durationMinutes: 10,
-      relevance:
-        "Quick practical overview of building RAG with vector databases",
+      channel: "freeCodeCamp.org",
+      relevance: "Quick practical overview of building RAG with vector databases",
     },
     {
-      title: "Building Production RAG Applications",
+      title: "Building Production-Ready RAG Applications: Jerry Liu",
       url: "https://www.youtube.com/watch?v=TRjq7t2Ms5I",
-      channel: "Sam Witteveen",
-      durationMinutes: 45,
-      relevance:
-        "Deep dive into production RAG architecture patterns",
-    },
-    {
-      title: "Evaluation Metrics for RAG",
-      url: "https://www.youtube.com/watch?v=OL1oTgLnIaM",
-      channel: "Weights & Biases",
-      durationMinutes: 20,
-      relevance:
-        "Covers faithfulness, relevance, and recall metrics used in the eval harness",
+      channel: "AI Engineer",
+      relevance: "Deep dive into production RAG architecture patterns",
     },
   ],
   realWorldExamples: [
@@ -460,7 +449,7 @@ The evaluation harness runs on curated test datasets and produces quality report
 
 **Why semantic over hash-based:** "What is RAG?" and "Explain RAG to me" have different hashes but nearly identical embeddings. Hash caches miss these; semantic caches catch them.
 
-**Inspired by:** FACT (Fast Adaptive Caching Technology) pattern achieving 87% hit rates and 93% cost reduction in production RAG systems.`,
+**Inspired by:** FACT (Fast Adaptive Caching Technology) pattern.`,
     },
     {
       title: "Multi-Provider LLM Routing",
@@ -1197,7 +1186,7 @@ Where:
       howItWorksInProject: `- \`rank-bm25\` Python library provides BM25Okapi implementation
 - Inverted index built during document ingestion
 - BM25 scores combined with vector similarity via Reciprocal Rank Fusion
-- Hybrid retrieval typically improves recall by 15-25% vs either method alone`,
+- Hybrid retrieval catches both exact terms and paraphrases`,
       featuresInProject: [
         {
           feature: "Keyword-Based Retrieval",
@@ -1984,7 +1973,7 @@ export const metadata: Metadata = {
   description: "Monitor RAG quality metrics and evaluation results",
   openGraph: {
     title: "RAG Eval Engine",
-    description: "Production-grade RAG evaluation dashboard",
+    description: "RAG evaluation dashboard",
   },
 };
 

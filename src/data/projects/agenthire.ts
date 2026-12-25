@@ -4,8 +4,11 @@ export const agenthire: Project = {
   id: "agenthire",
   name: "AgentHire",
   description:
-    "Multi-agent AI platform automating the job search lifecycle — 5 specialized agents, MCP servers, real-time SSE streaming, 100% local LLM inference with Ollama. Zero cloud API costs.",
+    "Job-search assistant: a Next.js app runs a five-step agent pipeline on a local Ollama model and streams results over SSE, alongside a LangGraph graph and MCP servers.",
   repo: "https://github.com/aptsalt/agenthire",
+  repoVisibility: "public",
+  repoStatus:
+    "The web pipeline, the LangGraph graph and the MCP servers are separate and not wired together. The MCP agent servers need an Anthropic API key, and Supabase is a schema and client stub only.",
   languages: ["TypeScript", "SQL"],
   designPatterns: [
     {
@@ -123,32 +126,22 @@ export const agenthire: Project = {
   ],
   videoResources: [
     {
-      title: "Building AI Agents",
+      title: "What's next for AI agentic workflows ft. Andrew Ng of AI Fund",
       url: "https://www.youtube.com/watch?v=sal78ACtGTc",
-      channel: "Anthropic",
-      durationMinutes: 35,
-      relevance: "Official Anthropic guide to building multi-agent systems with tool use",
+      channel: "Sequoia Capital",
+      relevance: "Andrew Ng on agentic workflow patterns: reflection, tool use, planning and multi-agent work",
     },
     {
-      title: "MCP Explained",
+      title: "Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic",
       url: "https://www.youtube.com/watch?v=kQmXtrmQ5Zg",
-      channel: "Anthropic",
-      durationMinutes: 15,
-      relevance: "Model Context Protocol overview — the tool integration standard used in AgentHire",
+      channel: "AI Engineer",
+      relevance: "Workshop on the Model Context Protocol, the tool standard AgentHire's MCP servers use",
     },
     {
       title: "Server-Sent Events Crash Course",
       url: "https://www.youtube.com/watch?v=4HlNv1qpZFY",
-      channel: "Fireship",
-      durationMinutes: 5,
+      channel: "Hussein Nasser",
       relevance: "Quick overview of SSE streaming used for real-time agent output",
-    },
-    {
-      title: "Ollama - Run LLMs Locally",
-      url: "https://www.youtube.com/watch?v=jGTnBR2HQQA",
-      channel: "NetworkChuck",
-      durationMinutes: 20,
-      relevance: "Setting up local LLM inference with Ollama",
     },
   ],
   realWorldExamples: [
