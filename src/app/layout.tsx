@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tech Deep Dive — Master Your Stack",
+  title: "Tech Deep Dive",
   description:
-    "Comprehensive technology deep-dive for all aptsalt projects. Learn every technology from academics to production.",
+    "Write-ups of eight AI and web projects: architecture, design patterns, core concepts and each technology they use.",
 };
 
 export default function RootLayout({

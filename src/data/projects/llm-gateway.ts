@@ -4,8 +4,11 @@ export const llmGateway: Project = {
   id: "llm-gateway",
   name: "LLM Gateway",
   description:
-    "Multi-tenant SaaS LLM gateway with cost-optimized routing, semantic caching, per-tenant isolation, Stripe billing, and a Next.js control dashboard. Drop-in OpenAI API replacement.",
+    "Multi-provider LLM gateway with an OpenAI-style API, weighted routing, a Redis similarity cache, per-key budgets and a Next.js dashboard.",
   repo: "https://github.com/aptsalt/llm-gateway",
+  repoVisibility: "public",
+  repoStatus:
+    "Not production hardened. Stripe billing and per-tenant provider keys exist as code but are not wired to any route, and the SaaS dashboard pages show demo data.",
   languages: ["TypeScript", "SQL"],
   designPatterns: [
     {
@@ -91,7 +94,7 @@ export const llmGateway: Project = {
   ],
   keyTakeaways: [
     "API gateway design for AI workloads requires fundamentally different routing logic than traditional HTTP gateways — cost, latency, and model capability all factor into routing decisions.",
-    "Semantic caching with vector similarity can reduce LLM costs by 40-60% for repetitive workloads.",
+    "Semantic caching with vector similarity can cut LLM costs when prompts repeat, but a loose threshold can return the answer to a different question.",
     "Token budget enforcement must happen at the gateway level, not the application level, to prevent cost overruns.",
     "Prometheus metrics + Grafana dashboards are the industry standard for real-time observability.",
     "Multi-tenancy in API gateways requires isolation at every layer: database, cache, rate limits, and provider credentials.",
@@ -130,7 +133,7 @@ export const llmGateway: Project = {
       name: "Semantic Caching",
       slug: "semantic-caching",
       whatItIs:
-        "Instead of exact-match caching, uses vector similarity to find \"close enough\" prompts. Two prompts meaning the same thing but worded differently can share a cached response, reducing LLM API costs by 40-60%.",
+        "Instead of exact-match caching, uses vector similarity to find \"close enough\" prompts. Two prompts meaning the same thing but worded differently can share a cached response, which avoids a repeat LLM call.",
       whyItMatters:
         "LLM API calls are expensive and slow. Traditional exact-match caching misses semantically identical requests with different wording. Semantic caching dramatically increases cache hit rates for conversational and repetitive workloads.",
       howProjectUsesIt:
@@ -318,52 +321,40 @@ export const llmGateway: Project = {
   ],
   videoResources: [
     {
-      title: "API Gateway Pattern",
+      title: "What is API Gateway?",
       url: "https://www.youtube.com/watch?v=6ULyxuHKxg8",
       channel: "ByteByteGo",
-      durationMinutes: 8,
-      relevance:
-        "Core gateway architecture concepts applied to this project",
+      relevance: "Core gateway architecture concepts applied to this project",
     },
     {
-      title: "Caching Strategies Explained",
+      title: "What are Distributed CACHES and how do they manage DATA CONSISTENCY?",
       url: "https://www.youtube.com/watch?v=U3RkDLtS7uY",
-      channel: "Hussein Nasser",
-      durationMinutes: 18,
-      relevance:
-        "Understanding caching patterns including semantic caching",
+      channel: "Gaurav Sen",
+      relevance: "Caching basics: eviction, consistency and where a cache sits in a system",
     },
     {
-      title: "Circuit Breaker Pattern",
+      title: "Circuit Breaker Pattern - Fault Tolerant Microservices",
       url: "https://www.youtube.com/watch?v=ADHcBxEXvFA",
-      channel: "Christopher Okhravi",
-      durationMinutes: 12,
-      relevance:
-        "Deep dive into the circuit breaker pattern used in provider failover",
+      channel: "Defog Tech",
+      relevance: "The circuit breaker pattern behind provider failover",
     },
     {
-      title: "Prometheus and Grafana Tutorial",
+      title: "Prometheus Tutorial | Monitoring with Prometheus And Grafana | Prometheus Grafana Tutorial | Edureka",
       url: "https://www.youtube.com/watch?v=7gW5pSM6dlU",
-      channel: "TechWorld with Nana",
-      durationMinutes: 20,
-      relevance:
-        "Monitoring stack used in the gateway observability layer",
+      channel: "edureka!",
+      relevance: "Monitoring stack used in the gateway observability layer",
     },
     {
-      title: "Multi-Tenancy Architecture Patterns",
+      title: "What is a Multitenancy Architecture and Why Is it becoming popular?",
       url: "https://www.youtube.com/watch?v=x8vtmX4vF9I",
-      channel: "ByteByteGo",
-      durationMinutes: 10,
-      relevance:
-        "Silo vs pool vs bridge multi-tenancy models — the gateway uses pool with logical isolation",
+      channel: "Hussein Nasser",
+      relevance: "What multi-tenancy is and the trade-offs of sharing infrastructure between tenants",
     },
     {
-      title: "Stripe Billing Integration for SaaS",
+      title: "Stripe Payments Basics - Including New 3D Secure Requirements for EU Customers",
       url: "https://www.youtube.com/watch?v=1XKRxeo9414",
       channel: "Fireship",
-      durationMinutes: 12,
-      relevance:
-        "Stripe subscriptions, metered billing, and webhook handling patterns used in the billing layer",
+      relevance: "Stripe payment basics, useful background before usage-based billing",
     },
   ],
   realWorldExamples: [

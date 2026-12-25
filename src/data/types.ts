@@ -44,7 +44,6 @@ export interface VideoResource {
   title: string;
   url: string;
   channel: string;
-  durationMinutes: number;
   relevance: string;
 }
 
@@ -89,6 +88,9 @@ export interface Project {
   name: string;
   description: string;
   repo: string;
+  repoVisibility: "public" | "private";
+  /** What the linked repo does not do yet, or does differently from this write-up. */
+  repoStatus: string;
   languages: string[];
   technologies: Technology[];
   architecture: ArchitectureSection[];

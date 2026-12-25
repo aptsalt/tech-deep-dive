@@ -4,8 +4,11 @@ export const moleWorld: Project = {
   id: "mole-world",
   name: "Mole World Dashboard",
   description:
-    "Production dashboard for an AI-generated animated short film built with WanVideo 2.1, ComfyUI, and Next.js. Real-time pipeline monitoring, storyboard viewer, voice lab, and pitch deck.",
+    "Dashboard for an AI-generated animated short film: pipeline monitoring, storyboard viewer, voice lab and pitch deck, built with Next.js.",
   repo: "https://github.com/aptsalt/mole-world-dashboard",
+  repoVisibility: "private",
+  repoStatus:
+    "Private repository. Without its video pipeline backend the dashboard shows sample data.",
   languages: ["TypeScript", "CSS"],
   designPatterns: [
     {
@@ -86,24 +89,21 @@ export const moleWorld: Project = {
   ],
   videoResources: [
     {
-      title: "ComfyUI Explained",
+      title: "L1: Using ComfyUI, EASY basics - Comfy Academy",
       url: "https://www.youtube.com/watch?v=LNOlk8oz1nY",
       channel: "Olivio Sarikas",
-      durationMinutes: 20,
       relevance: "Introduction to ComfyUI node-based workflows used in the video generation pipeline",
     },
     {
-      title: "Zustand State Management",
+      title: "Introduction to React #13 | Zustand",
       url: "https://www.youtube.com/watch?v=KEc0LLQjyfQ",
       channel: "Jack Herrington",
-      durationMinutes: 15,
       relevance: "Zustand patterns used for pipeline state management in the dashboard",
     },
     {
-      title: "Framer Motion Crash Course",
+      title: "The Framer Motion Crash Course || React Animation Library 2023",
       url: "https://www.youtube.com/watch?v=znbCa4Rr054",
-      channel: "Fireship",
-      durationMinutes: 8,
+      channel: "Tom Is Loading",
       relevance: "Animation library powering the dashboard transitions and micro-interactions",
     },
   ],

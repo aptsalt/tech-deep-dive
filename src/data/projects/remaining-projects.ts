@@ -4,8 +4,11 @@ export const animatedWebGL: Project = {
   id: "animated-webgl-library",
   name: "Animated WebGL Library",
   description:
-    "50+ Interactive Mindful Journey Visualizations built with pure WebGL/Canvas — no frameworks, no dependencies.",
+    "130 ambient WebGL animation pages in plain HTML and JavaScript, with no build step.",
   repo: "https://github.com/aptsalt/animated-webgl-library",
+  repoVisibility: "public",
+  repoStatus:
+    "Most pages use Three.js r128 from a CDN. The raw WebGL and GLSL sections here explain what Three.js does underneath.",
   languages: ["JavaScript", "HTML", "GLSL"],
   designPatterns: [
     {
@@ -64,7 +67,7 @@ export const animatedWebGL: Project = {
       slug: "shaders-glsl",
       whatItIs: "Small programs written in GLSL (OpenGL Shading Language) that run on the GPU. Vertex shaders position geometry, fragment shaders color pixels. Shaders are the programmable stages of the graphics pipeline.",
       whyItMatters: "Shaders enable per-pixel effects that would be impossible with CPU rendering — procedural textures, lighting, distortions, and particle effects all computed in real-time across millions of pixels simultaneously.",
-      howProjectUsesIt: "50+ visualizations use custom GLSL shaders for procedural effects — noise-based gradients, ripple distortions, color cycling, particle glow effects. Uniform variables pass time and mouse position for interactivity.",
+      howProjectUsesIt: "Many visualizations use custom GLSL shaders for procedural effects — noise-based gradients, ripple distortions, color cycling, particle glow effects. Uniform variables pass time and mouse position for interactivity.",
       keyTerms: [
         { term: "GLSL", definition: "OpenGL Shading Language — C-like language for GPU shader programs" },
         { term: "Uniform", definition: "A variable passed from JavaScript to the shader, constant across all vertices/fragments in a draw call" },
@@ -98,31 +101,27 @@ export const animatedWebGL: Project = {
   ],
   videoResources: [
     {
-      title: "But what is a Neural Network?",
+      title: "But what is a neural network? | Deep learning chapter 1",
       url: "https://www.youtube.com/watch?v=aircAruvnKk",
       channel: "3Blue1Brown",
-      durationMinutes: 19,
-      relevance: "3Blue1Brown's visual explanation style is exactly what these WebGL visualizations achieve",
+      relevance: "An example of explaining a hard idea through animation",
     },
     {
-      title: "WebGL Fundamentals",
+      title: "WebGL Tutorial 01 - Setup and Triangle",
       url: "https://www.youtube.com/watch?v=kB0ZVUrI4Aw",
       channel: "Indigo Code",
-      durationMinutes: 25,
       relevance: "Introduction to WebGL programming concepts used in every visualization",
     },
     {
-      title: "The Art of Code",
+      title: "Tim Holman - Generative Art Speedrun",
       url: "https://www.youtube.com/watch?v=4Se0_w0ISYk",
-      channel: "Big Think",
-      durationMinutes: 10,
-      relevance: "Creative coding philosophy behind generative art and procedural visualizations",
+      channel: "CSSConf Australia",
+      relevance: "A quick tour of generative art in the browser",
     },
     {
-      title: "Shader Coding Introduction",
+      title: "An introduction to Shader Art Coding",
       url: "https://www.youtube.com/watch?v=f4s1h2YETNY",
       channel: "kishimisu",
-      durationMinutes: 15,
       relevance: "GLSL shader programming techniques used throughout the library",
     },
   ],
@@ -195,7 +194,7 @@ export const animatedWebGL: Project = {
 - **WebGL 2.0:** Based on OpenGL ES 3.0, adds instanced rendering, transform feedback, MRT`,
       explainLikeImTen: `Your computer has two brains — the regular brain (CPU) that does math, runs programs, and thinks about things one at a time, and a special art brain (GPU) that can paint millions of tiny dots on the screen all at once. WebGL is like a walkie-talkie that lets your web browser talk directly to the art brain. Instead of the regular brain slowly drawing one dot at a time, the art brain paints the entire picture in one go. That's why WebGL animations are so smooth and fast — the art brain was literally built for this job.`,
       realWorldAnalogy: `WebGL is like the difference between one person painting a mural versus a thousand people each painting one tile simultaneously. The CPU (one painter) handles things sequentially — draw pixel 1, then pixel 2, then pixel 3. The GPU via WebGL (a thousand painters) handles all pixels at the same time. Each painter follows the same instructions (the shader program) but paints their own specific tile. This massive parallelism is why a GPU can render millions of particles in real time.`,
-      whyWeUsedIt: `50+ visualizations with particles, fluid simulations, and generative art require GPU acceleration:
+      whyWeUsedIt: `Many visualizations with particles, fluid simulations, and generative art require GPU acceleration:
 - Thousands of particles rendered simultaneously
 - Per-pixel shader effects (gradients, noise, distortion)
 - Real-time at 60fps — impossible with Canvas 2D alone
@@ -220,7 +219,7 @@ export const animatedWebGL: Project = {
         },
         {
           feature: "Real-time 60fps animation loop",
-          description: "requestAnimationFrame drives a game loop that updates uniforms (time, mouse position) and issues draw calls each frame, maintaining smooth 60fps rendering across all 50+ visualizations.",
+          description: "requestAnimationFrame drives a game loop that updates uniforms (time, mouse position) and issues draw calls each frame, maintaining smooth 60fps rendering across all the visualizations.",
         },
         {
           feature: "Shader-based color palettes and gradients",
@@ -370,7 +369,7 @@ requestAnimationFrame(render);
       explainLikeImTen: `JavaScript is the language that makes websites DO things. HTML is like the skeleton of a webpage (the structure), CSS is like the clothes (how it looks), and JavaScript is the muscles and brain (what it can do). When you click a button and something happens, that's JavaScript. When a game runs in your browser, that's JavaScript. It's the only programming language that every web browser in the world understands, which is why it's used on almost every website ever made.`,
       realWorldAnalogy: `JavaScript is like English for international business — it's not necessarily the best language for every task, but it's the one everyone agrees to use. Just as English became the lingua franca of global commerce because it was already widespread (British Empire, then American tech), JavaScript became the lingua franca of programming because it was already in every browser. It has quirks and inconsistencies, but its universality makes it indispensable.`,
       whyWeUsedIt: `The WebGL library is intentionally framework-free:
-- Pure JavaScript with no build step, no transpilation, no dependencies
+- Plain JavaScript with no build step or transpilation; most pages load Three.js from a CDN
 - Direct browser APIs (WebGL, Canvas 2D, requestAnimationFrame) are all JavaScript
 - Each visualization is a single HTML file with embedded JavaScript
 - Demonstrates fundamental concepts without framework abstractions
@@ -383,7 +382,7 @@ requestAnimationFrame(render);
       featuresInProject: [
         {
           feature: "Self-contained visualization scripts",
-          description: "Each of the 50+ visualizations is a standalone JavaScript file with no imports or dependencies — all WebGL setup, shader compilation, animation logic, and input handling in a single file.",
+          description: "Each visualization is a standalone JavaScript file with no bundler — all WebGL setup, shader compilation, animation logic, and input handling in a single file.",
         },
         {
           feature: "requestAnimationFrame game loop",
@@ -523,7 +522,7 @@ Call Stack → Web APIs → Callback Queue → Event Loop → Call Stack
 - **Image Data:** Direct pixel manipulation via getImageData/putImageData`,
       explainLikeImTen: `Canvas 2D is like a digital whiteboard for your web browser. You give it drawing commands — "draw a circle here," "draw a line there," "fill this area with blue" — and it paints them onto a flat surface. Unlike stickers (SVG/DOM elements) that you can move around after placing them, Canvas drawings are like paint on a wall. Once it's painted, you can't grab just one circle and move it. To animate things, you erase the whole wall and repaint everything in a new position, really fast — 60 times per second — so it looks like things are moving.`,
       realWorldAnalogy: `Canvas 2D is like a flip-book animation. Each page (frame) is drawn from scratch — you draw every circle, line, and shape on a blank page. To make things move, you draw slightly different positions on each page. When you flip through the pages fast enough (60 pages per second), it looks like smooth animation. SVG/DOM elements are more like puppets on strings — you move the puppet directly. Canvas requires redrawing the whole scene, but that redrawing is extremely fast for the CPU.`,
-      whyWeUsedIt: `Several of the 50+ visualizations don't need GPU power:
+      whyWeUsedIt: `Several of the visualizations don't need GPU power:
 - Simpler particle systems (<1000 particles) run fine on the CPU
 - Canvas 2D API is much simpler to learn than WebGL
 - Drawing circles, lines, and basic shapes requires just a few lines of code
@@ -683,7 +682,7 @@ particles.forEach((p) => {
 - Semantic structure for the visualization gallery/index page
 - Each visualization is a self-contained HTML file with embedded JavaScript
 - HTML5 DOCTYPE triggers standards mode in all browsers`,
-      howItWorksInProject: `- Each of the 50+ visualizations is a standalone HTML5 file
+      howItWorksInProject: `- Each visualization is a standalone HTML5 file
 - <canvas> element provides the rendering surface
 - <script> tags embed the JavaScript visualization code
 - Minimal HTML structure — often just <canvas> and <script>
@@ -695,7 +694,7 @@ particles.forEach((p) => {
         },
         {
           feature: "Self-contained HTML files",
-          description: "Each visualization is a single HTML file with embedded CSS and JavaScript — no build step, no imports, no framework. Open the file in a browser and it runs immediately.",
+          description: "Each visualization is a single HTML file with embedded CSS and JavaScript — no build step. Most load Three.js from a CDN.",
         },
         {
           feature: "Fullscreen canvas layout",
@@ -703,7 +702,7 @@ particles.forEach((p) => {
         },
         {
           feature: "Gallery index page",
-          description: "The main index.html uses semantic HTML5 elements (nav, main, section, article) to create a browsable gallery of all 50+ visualizations with thumbnails and descriptions.",
+          description: "The main index.html uses semantic HTML5 elements (nav, main, section, article) to create a browsable gallery of all the visualizations with thumbnails and descriptions.",
         },
         {
           feature: "Meta viewport for mobile support",
@@ -813,15 +812,18 @@ export const contextEngineeringAcademy: Project = {
   id: "context-engineering-academy",
   name: "Context Engineering Academy",
   description:
-    "LLM/Agent Engineering Academy — 6 academies, 70+ modules, interactive playgrounds. Free & open source.",
+    "Free interactive lessons on context engineering and LLM agents: 6 academies, 74 chapters and scripted playgrounds.",
   repo: "https://github.com/aptsalt/context-engineering-academy",
+  repoVisibility: "public",
+  repoStatus:
+    "The playgrounds are scripted demos: responses and scores are written by hand and no model is called.",
   languages: ["TypeScript", "CSS"],
   designPatterns: [
     {
       name: "Component Composition Pattern",
       category: "structural",
       whatItIs: "Building complex UIs by composing small, focused components together — each component handles one responsibility and delegates to children via props and slots.",
-      howProjectUsesIt: "Academy pages compose ContentBlock, CodeExample, Playground, and QuizCard components into lesson layouts — each component is reusable across all 70+ modules.",
+      howProjectUsesIt: "Academy pages compose ContentBlock, CodeExample, Playground, and QuizCard components into lesson layouts — each component is reusable across all 74 chapters.",
     },
     {
       name: "Content-Driven Architecture",
@@ -885,7 +887,7 @@ export const contextEngineeringAcademy: Project = {
       slug: "educational-platform",
       whatItIs: "Designing content-rich learning platforms with structured curricula, interactive exercises, and progressive skill building. Combines information architecture, instructional design, and interactive web technologies.",
       whyItMatters: "Effective learning requires more than text on a page. Structured curricula with interactive playgrounds, code examples, and assessments dramatically improve knowledge retention and practical skill development.",
-      howProjectUsesIt: "The platform organizes 70+ modules across 6 academies using a consistent structure: theory content (Server Components), interactive playgrounds (Client Components), code examples (syntax highlighted), and quiz assessments.",
+      howProjectUsesIt: "The platform organizes 74 chapters across 6 academies using a consistent structure: theory content (Server Components), interactive playgrounds (Client Components), code examples (syntax highlighted), and quiz assessments.",
       keyTerms: [
         { term: "Academy", definition: "A top-level subject area containing multiple related modules" },
         { term: "Module", definition: "A focused learning unit within an academy, covering one concept with theory + practice" },
@@ -895,24 +897,9 @@ export const contextEngineeringAcademy: Project = {
   ],
   videoResources: [
     {
-      title: "Prompt Engineering Guide",
-      url: "https://www.youtube.com/watch?v=_ZvnD96BPQo",
-      channel: "Anthropic",
-      durationMinutes: 30,
-      relevance: "Official Anthropic guide to prompt engineering techniques taught in the academy",
-    },
-    {
-      title: "Context Engineering for AI Applications",
-      url: "https://www.youtube.com/watch?v=dRUIGgNBvVk",
-      channel: "AI Engineer",
-      durationMinutes: 25,
-      relevance: "Deep dive into context window optimization — the core subject of the academy",
-    },
-    {
-      title: "Building with Next.js App Router",
+      title: "Introducing Next.js App Router",
       url: "https://www.youtube.com/watch?v=DrxiNfbr63s",
       channel: "Vercel",
-      durationMinutes: 20,
       relevance: "App Router patterns used to build the academy platform",
     },
   ],
@@ -999,7 +986,7 @@ Each module contains:
       explainLikeImTen: `Imagine you're building a school with many classrooms. React gives you the bricks for each classroom, but you'd have to figure out the hallways, doors, and signs yourself. Next.js is like hiring a construction company that already knows how to build schools — they give you the bricks AND the hallways, doors, and a directory so students can find their classrooms. For the academy, each "classroom" is a module page, and Next.js automatically creates the hallways (navigation) and door signs (URLs) based on how you organize the files.`,
       realWorldAnalogy: `Next.js is like a publishing platform versus a word processor. React (word processor) lets you write content, but you handle printing, distribution, and indexing yourself. Next.js (publishing platform) takes your content and handles printing (SSR/SSG), distribution (CDN deployment), indexing (SEO), and even lets readers preview before the full edition is ready (streaming). You focus on the content; Next.js handles the infrastructure.`,
       whyWeUsedIt: `The academy is a content-heavy, multi-page educational platform:
-- App Router provides clean routing for 6 academies, 70+ modules, and individual lesson pages
+- App Router provides clean routing for 6 academies, 74 chapters, and individual lesson pages
 - Server Components render course content without client-side JavaScript — critical for text-heavy educational pages
 - Static generation pre-renders all course pages for instant loading
 - Nested layouts maintain consistent navigation across academy → module → lesson hierarchy
@@ -1139,7 +1126,7 @@ export default function LessonPage({ params }: LessonPageProps) {
 - **Gradual Adoption:** Existing JavaScript is valid TypeScript`,
       explainLikeImTen: `Imagine you're building a huge LEGO set with thousands of pieces. Without instructions (JavaScript), you just try pieces and hope they fit — sometimes they do, sometimes you find out they don't until the whole thing falls apart. TypeScript is like having a smart instruction manual that checks each piece before you snap it in. It says "nope, that red 2x4 brick can't go there — you need a blue 1x2 flat piece." It catches your mistakes while you're building, not after the whole thing collapses.`,
       realWorldAnalogy: `TypeScript is like a spell-checker and grammar-checker for code. Just as a word processor underlines your misspellings and grammatical errors while you type — before you send the email — TypeScript underlines code mistakes while you write them, before your program runs. You could ignore the suggestions (using 'any'), but the more you follow them, the fewer embarrassing errors make it into production.`,
-      whyWeUsedIt: `An educational platform with 70+ modules needs reliability:
+      whyWeUsedIt: `An educational platform with 74 chapters needs reliability:
 - Type-safe data models for Course, Module, Lesson structures prevent data shape mismatches
 - Complex component props (playgrounds accept different configurations) are validated at compile time
 - Refactoring across 6 academies is safe — rename a field and TypeScript finds every reference
@@ -1225,7 +1212,7 @@ if (!module) {
         pros: [
           "Catches content structure errors at compile time",
           "IDE autocomplete for content models speeds up module creation",
-          "Safe refactoring across 70+ modules",
+          "Safe refactoring across 74 chapters",
           "Self-documenting interfaces serve as content schema",
           "Discriminated unions model different component variants cleanly",
           "Strict null checks prevent runtime errors on content lookups",
@@ -1628,7 +1615,7 @@ You don't install shadcn/ui as a package. You run \`npx shadcn add button\` and 
         },
         {
           feature: "Cards for module previews",
-          description: "Each of the 70+ modules is displayed as a shadcn/ui Card with title, description, difficulty badge, estimated time, and progress indicator — consistent layout across all academies.",
+          description: "Each of the 74 chapters is displayed as a shadcn/ui Card with title, description, difficulty badge, estimated time, and progress indicator — consistent layout across all academies.",
         },
         {
           feature: "Accordion for FAQ and lesson sections",

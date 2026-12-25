@@ -3,9 +3,8 @@
 import React from "react";
 
 export function formatInlineCode(text: string): React.ReactNode {
-  const parts = text.split(/(`[^`]+`)/);
-  return parts.map((part, i) => {
-    if (part.startsWith("`") && part.endsWith("`")) {
+  return text.split(/(`[^`]+`|\*\*.+?\*\*)/).map((part, i) => {
+    if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
       return (
         <code
           key={i}
@@ -15,17 +14,14 @@ export function formatInlineCode(text: string): React.ReactNode {
         </code>
       );
     }
-    const boldParts = part.split(/(\*\*[^*]+\*\*)/);
-    return boldParts.map((bp, j) => {
-      if (bp.startsWith("**") && bp.endsWith("**")) {
-        return (
-          <strong key={`${i}-${j}`} className="font-semibold">
-            {bp.slice(2, -2)}
-          </strong>
-        );
-      }
-      return bp;
-    });
+    if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-semibold">
+          {formatInlineCode(part.slice(2, -2))}
+        </strong>
+      );
+    }
+    return part;
   });
 }
 
@@ -76,7 +72,7 @@ export function MarkdownBlock({ content }: { content: string }) {
           key={`h3-${i}`}
           className="mt-6 mb-2 text-lg font-semibold tracking-tight"
         >
-          {line.slice(4)}
+          {formatInlineCode(line.slice(4))}
         </h3>
       );
     } else if (line.startsWith("## ")) {
@@ -85,7 +81,7 @@ export function MarkdownBlock({ content }: { content: string }) {
           key={`h2-${i}`}
           className="mt-6 mb-2 text-xl font-bold tracking-tight"
         >
-          {line.slice(3)}
+          {formatInlineCode(line.slice(3))}
         </h2>
       );
     } else if (line.startsWith("| ")) {
@@ -118,7 +114,7 @@ export function MarkdownBlock({ content }: { content: string }) {
                     key={ci}
                     className="text-left p-2 font-semibold bg-muted/50"
                   >
-                    {cell}
+                    {formatInlineCode(cell)}
                   </th>
                 ))}
               </tr>
@@ -128,7 +124,7 @@ export function MarkdownBlock({ content }: { content: string }) {
                 <tr key={ri} className="border-b last:border-0">
                   {row.map((cell, ci) => (
                     <td key={ci} className="p-2">
-                      {cell}
+                      {formatInlineCode(cell)}
                     </td>
                   ))}
                 </tr>
@@ -137,21 +133,6 @@ export function MarkdownBlock({ content }: { content: string }) {
           </table>
         </div>
       );
-    } else if (line.startsWith("- **")) {
-      const match = line.match(/^- \*\*(.+?)\*\*:?\s*(.*)/);
-      if (match) {
-        elements.push(
-          <div key={`li-${i}`} className="flex gap-2 py-1 text-sm">
-            <span className="text-muted-foreground mt-1.5 shrink-0">
-              &#8226;
-            </span>
-            <span>
-              <strong className="font-semibold">{match[1]}:</strong>{" "}
-              {match[2]}
-            </span>
-          </div>
-        );
-      }
     } else if (line.startsWith("- ")) {
       elements.push(
         <div key={`li-${i}`} className="flex gap-2 py-0.5 text-sm">
